@@ -1,0 +1,79 @@
+{%load static%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'students/css/styles.css'%}" />
+    {%block extra_css%}
+    {%endblock%}
+    <!-- <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    /> -->
+  </head>
+  <body>
+    <div class="navbar">
+      <div>
+        <h1>Our Stories...</h1>
+      </div>
+      <div>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/slist">Stdlist</a></li>
+          {%if user.is_authenticated%}
+          <li>Hi Welcome to {{user.username}}</li>
+          <form action="{%url 'slist'%}">
+            {%csrf_token%}
+            <button type="submit">Logout</button>
+          </form>
+          {%else%}
+          <li>
+            <a href="{%url 'login'%}">Login</a>
+          </li>
+          <li>
+            <a href="{%url 'register'%}">Register</a>
+          </li>
+        </ul>
+        {%endif%}
+      </div>
+    </div>
+
+    {%if messages%}
+    {%for message in messages%}
+    <p>{{message}}</p>
+    {%endfor%}
+    {%endif%}
+
+    {%block content%} 
+    {%endblock%}
+    
+    <footer>
+      <p style="background-color: black;color:white;text-align: center;font-family: cursive;padding: 15px;margin-top: 150px;">Created by Our Stories.</p>
+    </footer>
+
+    <!-- <script src="{%static 'students/js/script.js'%}"></script> -->
+  </body>
+</html>
+<!-- <header>Student Management System</header>
+    <center>
+        <button onclick="add()">click me</button>
+        <button class="btn btn-primary">Html</button>
+        <button class="btn btn-success">Css</button>
+    </center>
+    <nav> 
+        <a href="/">Home</a>|
+        <a href="/about/">About</a>|
+        <a href="/contact/">Contact</a>
+    </nav>
+    <center>
+        <img src="{%static 'students/images/indrajaa.jpg'%}" alt="" height="200">
+        <img src="{%static 'students/images/sudheer.jpg'%}" alt="" height="200">
+        <img src="{%static 'students/images/saipallavi.jpg'%}"alt="" height="200">
+        <img src="{%static 'students/images/indrajaa.jpg'%}" alt="" height="200">
+    </center> -->

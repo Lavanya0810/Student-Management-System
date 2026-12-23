@@ -1,0 +1,13 @@
+{%extends "students/base.html"%}
+{%block content%}
+<center>
+    <h2 style="color: skyblue;">Deleted Student's Details</h2>
+</center>
+<center>
+    <form action="" method="POST">
+        {%csrf_token%}
+        <p>Are you sure you want to delete details of <strong>{{student.name}}</strong></p>
+        <button type="submit">Yes Delete</button>
+        <a href="{%url 'slist'%}" style="color: darkblue;">Cancel</a>
+</center>
+{%endblock%}

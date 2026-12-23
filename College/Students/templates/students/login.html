@@ -1,0 +1,16 @@
+{%extends 'students/base.html'%}
+{%block content%}
+<center>
+    <h2>Login Form</h2>
+    <form action="" method="POST">
+        {%csrf_token%}
+        {{form.as_p}}
+        <button type="submit">Login</button>
+        <p>
+           If you don't have an account,please create here
+            <a href="{%url 'register'%}" style="color: blue;">Login</a>
+        </p>
+
+    </form>
+</center>
+{%endblock%}

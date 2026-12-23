@@ -1,0 +1,8 @@
+{%extends 'students/base.html'%}
+{%block content%}
+<center>
+    <h2>Session Data</h2>
+    <p>username:{{request.session.username}}</p>
+    <p>course:{{request.session.course}}</p>
+</center>
+{%endblock%}

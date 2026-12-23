@@ -1,0 +1,28 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    background-color: pink;
+    padding: 8px;
+    align-items: center;
+}
+ul{
+    display: flex;
+    gap: 30px;
+    margin-right: 10px;
+}
+li{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+h1{
+    color: white;
+    font-family: cursive;
+}

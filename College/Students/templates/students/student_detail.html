@@ -1,0 +1,14 @@
+{%extends 'students/base.html'%}
+{%block content%}
+<center>
+    <h1 style="color: purple;">Student Information</h1>
+    <div style="width: 250px;padding: 20px;margin: 10px;border: 2px solid;border-radius: 10px;">
+        <p><b>Name:</b>{{student.name}}</p>
+        <p><b>Age:</b>{{student.age}}</p>
+        <p><b>Email:</b>{{student.email}}</p>
+        <p><b>Gender</b>{{student.gender}}</p>
+        <p><b>DOB:</b>{{student.date_of_birth}}</p>
+        <P><b>course:</b>{{student.course}}</P>
+    </div>
+</center>
+{%endblock%}

@@ -1,0 +1,13 @@
+{%extends 'students/base.html'%}
+{%block content%}
+<center>
+    <h2>Registration Form</h2>
+    <form action="" method="POST" enctype="multipart/form-data">
+        {%csrf_token%}
+        {{form.as_p}}
+        <button type="submit" style="background-color: blue;color: white;border-radius: 10px;border-style: none;padding: 5px 10px;margin: 6px;">
+        Save Student
+        </button>
+    </form>
+</center>
+{%endblock%}

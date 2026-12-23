@@ -1,0 +1,34 @@
+{%extends "students/base.html"%}
+{%block content%}
+<center>
+    <h2 style="color: gray;">Create Student</h2>
+</center>
+<center>
+    <form action="" method="POST">
+        {%csrf_token%}
+
+       
+     
+        
+        
+        {%for field in form%}
+        <div>
+            {{field.label_tag}}
+            {{field}}
+            {%for error in field.errors%}
+            <p style="color: red;">{{error}}</p>
+            {%endfor%}
+        </div>
+        {%endfor%}
+
+        {%for error in form.non_field_errors%}
+        <p style="color: red;">{{error}}</p>
+        {%endfor%}
+        
+        <!-- {{form.as_p}} -->
+
+     <button type="submit">Submit</button>
+     
+    </form>
+</center>
+{%endblock%}

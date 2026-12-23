@@ -1,0 +1,36 @@
+{%extends 'students/base.html'%}
+
+{%block content%}
+<center>
+    <h2>Search Student</h2>
+    <form action="" method="GET">
+        <input type="text" name="q" placeholder="Search Student" value="{{qyery|default:''}}">
+        <button type="submit">Search</button>
+    </form>
+    {%if students%}
+    <table border="2" width="500" style="border-collapse: collapse;" style="text-align: center;">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+        {%for student in students%}
+        <tr>
+            <td>{{student.id}}</td>
+            <td>{{student.name}}</td>
+            <td>{{student.age}}</td>
+            <td>{{student.email}}</td>
+            <td>{{student.course}}</td>
+        </tr>
+        {%endfor%}
+
+    </table>
+    {%else%}
+    <p>No student found</p>
+    {%endif%}
+</center>
+{%endblock%}

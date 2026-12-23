@@ -1,0 +1,14 @@
+{%extends "students/base.html"%}
+{%block content%}
+<center>
+    <h2 style="color: yellow;">Student Update</h2>
+</center>
+<center>
+    <form action="" method="POST">
+        {%csrf_token%}
+        {{form.as_p}}
+        <button type="submit">Update</button>
+ 
+    </form>
+</center>
+{%endblock%}
